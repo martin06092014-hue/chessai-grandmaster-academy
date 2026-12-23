@@ -1,9 +1,11 @@
 const trainers = [
-  { name: "GitHub Copilot", rating: 1850, role: "Tactical Assistant AI", detail: "Tactics & Combinations", icon: "♘", quote: "Executing optimal move in O(1) time." },
-  { name: "Claude", rating: 1920, role: "Strategic Sage AI", detail: "Positional Chess & Endgame", icon: "♛", quote: "Every square tells a story." },
-  { name: "ChatGPT", rating: 1900, role: "Adaptive Grandmaster", detail: "Balanced Play & Explanation", icon: "♜", quote: "Chess is a dialogue between minds." },
-  { name: "Gemini", rating: 2000, role: "Omniscient Visionary AI", detail: "Brilliant Attacks & Creativity", icon: "♞", quote: "Dare to take the sacrificial leap." },
-  { name: "Verity", rating: 1950, role: "Curious Companion AI", detail: "Traps & Surprises", icon: "♝", quote: "You will not want another trainer." }
+  { name: "GitHub Copilot", rating: 1850, role: "Tactical Assistant AI", detail: "Tactics & Combinations", icon: "♘", quote: "Executing optimal move in O(1) time. Let us slice through their defense." },
+  { name: "Claude", rating: 1920, role: "Strategic Sage AI", detail: "Positional Chess & Endgame", icon: "♛", quote: "Every square tells a story. Let us build a fortress of immaculate harmony." },
+  { name: "ChatGPT", rating: 1900, role: "Adaptive Grandmaster", detail: "Balanced Play & Explanation", icon: "♜", quote: "Chess is a dialogue between two minds. What shall your next sentence be?" },
+  { name: "Gemini", rating: 2000, role: "Omniscient Visionary AI", detail: "Brilliant Attacks & Creativity", icon: "♞", quote: "I see a thousand branches ahead. Dare to take the sacrificial leap?" },
+  { name: "Verity", rating: 1950, role: "Curious Companion AI", detail: "Traps & Surprises", icon: "♝", quote: "I am so glad you chose me. You will not want another trainer, right?" },
+  { name: "Patricio", rating: 400, role: "Principiante", detail: "Primeros pasos", icon: "♟", quote: "Yo muevo esta... y a ver qué pasa." },
+  { name: "Levvy", rating: 1200, role: "Intermedio", detail: "Nivel intermedio", icon: "♙", quote: "Desarrolla tus piezas y vigila las capturas." }
 ];
 
 const icons = {
@@ -102,25 +104,15 @@ function legalMoves(row, column) {
   const color = piece[0];
   const type = piece[1];
 
-  if (type === "r") {
-    return slidingMoves(row, column, piece, [[1,0],[-1,0],[0,1],[0,-1]]);
-  }
-  if (type === "b") {
-    return slidingMoves(row, column, piece, [[1,1],[1,-1],[-1,1],[-1,-1]]);
-  }
-  if (type === "q") {
-    return slidingMoves(row, column, piece, [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
-  }
-  if (type === "k") {
-    return [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]
-      .map(([dr,dc]) => [row+dr,column+dc])
-      .filter(([r,c]) => inBounds(r,c) && !isOwnPiece(board[r][c], color));
-  }
-  if (type === "n") {
-    return [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]
-      .map(([dr,dc]) => [row+dr,column+dc])
-      .filter(([r,c]) => inBounds(r,c) && !isOwnPiece(board[r][c], color));
-  }
+  if (type === "r") return slidingMoves(row, column, piece, [[1,0],[-1,0],[0,1],[0,-1]]);
+  if (type === "b") return slidingMoves(row, column, piece, [[1,1],[1,-1],[-1,1],[-1,-1]]);
+  if (type === "q") return slidingMoves(row, column, piece, [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
+  if (type === "k") return [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]
+    .map(([dr,dc]) => [row+dr,column+dc])
+    .filter(([r,c]) => inBounds(r,c) && !isOwnPiece(board[r][c], color));
+  if (type === "n") return [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]
+    .map(([dr,dc]) => [row+dr,column+dc])
+    .filter(([r,c]) => inBounds(r,c) && !isOwnPiece(board[r][c], color));
   if (type === "p") {
     const moves = [];
     const direction = color === "w" ? -1 : 1;
@@ -153,9 +145,7 @@ function renderBoard() {
       square.setAttribute("role", "gridcell");
       square.setAttribute("aria-label", `${piece ? icons[piece] + " " : ""}${String.fromCharCode(97 + column)}${8 - row}`);
       if (selected && selected.row === row && selected.column === column) square.classList.add("selected");
-      if (moves.some(([r,c]) => r === row && c === column)) {
-        square.classList.add(piece ? "capture" : "legal");
-      }
+      if (moves.some(([r,c]) => r === row && c === column)) square.classList.add(piece ? "capture" : "legal");
       square.textContent = piece ? icons[piece] : "";
       square.addEventListener("click", () => handleSquare(row, column));
       boardElement.appendChild(square);
@@ -175,9 +165,7 @@ function handleSquare(row, column) {
     if (moves.some(([r,c]) => r === row && c === column)) {
       board[row][column] = board[selected.row][selected.column];
       board[selected.row][selected.column] = null;
-      if (board[row][column][1] === "p" && (row === 0 || row === 7)) {
-        board[row][column] = board[row][column][0] + "q";
-      }
+      if (board[row][column][1] === "p" && (row === 0 || row === 7)) board[row][column] = board[row][column][0] + "q";
       selected = null;
       turn = "b";
       busy = true;
