@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <title>ChessAI Grandmaster Academy</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">♞</div>
+          <div>
+            <p class="eyebrow">ChessAI</p>
+            <h1>Grandmaster Academy</h1>
+          </div>
+        </div>
+        <div class="profile">
+          <span id="profileName">Grandmaster Novice</span>
+          <strong>1500 ELO</strong>
+        </div>
+      </header>
+
+      <section class="academy">
+        <div class="game-column">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">Custom Match</p>
+              <h2 id="matchTitle">Training Board</h2>
+            </div>
+            <button class="icon-button" id="resetButton" title="Reset board" aria-label="Reset board">↻</button>
+          </div>
+
+          <div class="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+          </div>
+
+          <div class="status-bar">
+            <div class="status-piece" id="statusPiece">♙</div>
+            <div>
+              <span id="turnLabel">White to move</span>
+              <strong id="statusText">Choose a piece</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="trainer-column">
+          <div class="trainer-heading">
+            <div>
+              <p class="eyebrow">Your sparring mentor</p>
+              <h2>AI Grandmasters</h2>
+            </div>
+            <span class="live"><i></i> Live</span>
+          </div>
+
+          <div class="profile-card">
+            <label for="playerName">Player Name / Alias</label>
+            <input id="playerName" value="Grandmaster Novice" maxlength="24" />
+            <div class="title-row">
+              <span>FIDE Title</span>
+              <strong>Novice Cadet</strong>
+            </div>
+          </div>
+
+          <div class="trainer-list" id="trainerList"></div>
+        </aside>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
